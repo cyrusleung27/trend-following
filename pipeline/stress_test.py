@@ -1,9 +1,10 @@
 """Stage 4: Stress testing across market regimes and Monte Carlo simulation."""
 
-import json
+from __future__ import annotations
+
 import logging
-import os
-from typing import Dict, List, Optional, Tuple
+from pathlib import Path
+from typing import Dict, List, Tuple
 
 import numpy as np
 import pandas as pd
@@ -16,9 +17,19 @@ from pipeline.metrics import compute_metrics
 logger = logging.getLogger(__name__)
 
 
+# ---------------------------------------------------------------------------
+# Lazy indicator registry import
+# ---------------------------------------------------------------------------
+
+
 def _get_registry():
-    from indicators import INDICATOR_REGISTRY
+    from indicators import INDICATOR_REGISTRY  # noqa: PLC0415
     return INDICATOR_REGISTRY
+
+
+# ---------------------------------------------------------------------------
+# Core backtesting helpers
+# ---------------------------------------------------------------------------
 
 
 def _backtest_strategy_on_data(
@@ -37,7 +48,7 @@ def _backtest_strategy_on_data(
     slippage: float,
 ) -> dict:
     """Backtest a strategy (possibly multi-indicator) on given data."""
-    INDICATOR_REGISTRY = _get_registry()
+    registry = _get_registry()
     warmup_len = len(warmup_close)
     wc = pd.concat([warmup_close, close])
     wh = pd.concat([warmup_high, high])
@@ -48,7 +59,7 @@ def _backtest_strategy_on_data(
 
     for ind_name in indicator_names:
         params = all_params[ind_name]["params"]
-        ind = INDICATOR_REGISTRY[ind_name](params=params)
+        ind = registry[ind_name](params=params)
         entries, exits = ind.generate_signals(wc, high=wh, low=wl)
         entries = entries.iloc[warmup_len:].copy()
         exits = exits.iloc[warmup_len:].copy()
@@ -59,14 +70,19 @@ def _backtest_strategy_on_data(
 
     combined_entries = combine_signals(all_entries)
     combined_exits = combine_signals(all_exits)
-    combined_entries = combined_entries.shift(1).fillna(False).astype(bool)
-    combined_exits = combined_exits.shift(1).fillna(False).astype(bool)
+    combined_entries = combined_entries.shift(1).infer_objects(copy=False).fillna(False).astype(bool)
+    combined_exits = combined_exits.shift(1).infer_objects(copy=False).fillna(False).astype(bool)
 
     pf = vbt.Portfolio.from_signals(
         close, combined_entries, combined_exits,
         init_cash=init_cash, fees=fees, slippage=slippage, freq=freq,
     )
     return compute_metrics(pf, freq, year_freq)
+
+
+# ---------------------------------------------------------------------------
+# Monte Carlo simulation
+# ---------------------------------------------------------------------------
 
 
 def run_monte_carlo_single(
@@ -128,6 +144,11 @@ def run_monte_carlo_single(
     return results
 
 
+# ---------------------------------------------------------------------------
+# Orchestrator
+# ---------------------------------------------------------------------------
+
+
 def run_stress_test(
     top10: List[dict],
     all_best_params: Dict[str, dict],
@@ -141,14 +162,15 @@ def run_stress_test(
     Returns:
         Tuple of (regime_results DataFrame, monte_carlo DataFrame).
     """
-    regime_path = os.path.join(output_dir, "regime_results.parquet")
-    mc_path = os.path.join(output_dir, "monte_carlo.parquet")
+    out = Path(output_dir)
+    regime_path = out / "regime_results.parquet"
+    mc_path = out / "monte_carlo.parquet"
 
-    if os.path.exists(regime_path) and os.path.exists(mc_path) and not force:
+    if regime_path.exists() and mc_path.exists() and not force:
         logger.info("Stress test: loading cached results")
         return pd.read_parquet(regime_path), pd.read_parquet(mc_path)
 
-    os.makedirs(output_dir, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     ticker = backtest_config["ticker"]
     regimes = backtest_config.get("regimes", {})
     mc_config = backtest_config.get("monte_carlo", {})
