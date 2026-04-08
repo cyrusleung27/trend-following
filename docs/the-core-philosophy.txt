@@ -1,0 +1,73 @@
+The Deeper Understanding
+Okay, so I think the base concerns here are that you still need to find the deeper understandings of it, right? So there’s going to be a lot of worries and these things in your mind:
+∙ Will it overfit?
+∙ Will it generalize?
+∙ Will it be in the right position at the right time?
+So I’ll try to deeply explain how this all works and what the different components here are.
+The Core Principle: Simplicity and Maturity
+The main underlying thing here is that it only should be a simple approach that has a lot of maturity. So if you’ve seen and read the base material, you know that a lot of these backtests go far back, right? These are based on momentum. Momentum is one of the contradictions to CAPM, which has a lot of maturity.
+A lot of financial theory is about hedging against uncomfortable situations like drawdowns, etc. That’s why you have portfolios like total market ETF and bonds. And these are the main principles that I borrow on — these are the main principles that I rely on and trust in. Because the Journal of Finance is the biggest, simply put, it is. It’s the market science and there’s a lot there to back it up.
+The citations are the biggest, etc. We are talking about a century of data, the most rigorous academic backing available, and a body of theory that has survived every market regime in modern history. We’re just applying a few light algorithms with low degrees of freedom on top of that.
+Market Regime Rotation
+So what you do for every market regime — right, like now, just to analogize, tech stopped performing, war started performing. So in this case, you would have exited from tech and started positioning yourself into war. And there’s a lot of things that can drive these decisions, which is, of course, macroeconomics, news, etc., and just general movement in the market. So you need to gear around these and you need decision-making components that are here.
+Why the Daily Interval
+So there are base principles here to understand, and one of the most foundational is this: the daily interval has the most consistent trends.
+This isn’t arbitrary. The daily interval carries the most granularity for a very specific reason — it maps directly to the news cycle. It is the most analyzed timeframe in existence.
+The visual levels on a daily chart are the ones that firms, algorithms, and institutions are all watching simultaneously. Past data, visual points, key levels — these are all going to be looked at by the big players on the daily. The main flow of information, in most cases, runs on the daily interval — at least when the trading frequency is still semi-active.
+This means the autocorrelation you are measuring is real autocorrelation, not noise. It is the interval where supply and demand shifts across industries show up most cleanly, most consistently, and most actionably. Boom markets last a lot longer than bear markets, and it is at the daily level where those trends are most legible, most trusted, and most consistently patterned.
+∙ You have to always be on the long position — to always be on the right side of that 50/50.
+∙ You need to find the right industry — the one with the right momentum, the one with the most autocorrelation bias towards it versus the other ones.
+And in order to have all those components on top be decided on correctly, you need low degree of freedom tools.
+Low Degrees of Freedom: The Toyota Principle
+To explain how that works — you don’t need a Lamborghini to go to work, you can do it in a Toyota. So for example, I very consciously say we don’t need neural networks, because the data transformation involved is much bigger. You look at the topology, it’s much broader, longer — a lot can happen.
+While something like a moving average on our side is simple, basic arithmetic. Meaning the total translation of one input to the output is shorter, meaning less can happen. Meaning, if I feed it highly stochastic data at lower intervals, this is going to misfire, adopt wrong patterns, overfit. Not necessarily by definition, but it can, and it will.
+So to stay consistent and robust, I would like to have:
+∙ Low parameterization
+∙ Low changes in the data transformation
+That’s quite literally what the variance of degrees of freedom means — more parameters, more degrees of freedom, more surface area for things to go wrong.
+So that would be simple, low data-transformative algorithms — technical indicators. If you want to go a little bit further, you could do something like linear regression. I’m not saying a neural network couldn’t do the same, but the chances for things to break can happen. And the whole point is that we don’t want things to break.
+Why Long Positions Only
+I pair that with theories that have lasted for a century. Which is what I’m citing a lot in these cases:
+∙ Don’t take shorts. They last shorter. They have more volatility — meaning more stochastic in a sense — because the orders and the panic are more: margin calls, fear, cascading liquidations, etc.
+∙ So you take long positions mainly, because these are based on the oldest science in the book. Long positions are also inherently the lowest volatility side of the market, meaning you are not only on the right side of the historical trend, you are also on the side with the least noise working against your signal.
+And because of the mechanisms of how the economy moves — when a signal flashes to zero, usually there are volatility spikes, dumps, supported by margin calls etc. — again, 100 years of data.
+So a lot of scenarios that have happened have occurred throughout history. These are already inherent in the theory, and they are navigated by low degree of freedom tools.
+There Is Always an Industry Performing
+There’s always going to be some industry performing because there’s always something happening. When war comes, this will happen to defense companies. When a healthcare crisis comes, there’s probably going to be a lot of attention in supply and demand changes in healthcare.
+How can you measure that? Simple percentile changes, measure the autocorrelation.
+And this is where momentum theory connects directly to the tooling. Momentum theory is simply a signal of where price is moving — it is a showcase of supply and demand changing over different industries when the news appears.
+Right now, for example, defense and war-adjacent sectors are performing. That is the supply and demand principle playing out in real time, exactly as the theory describes. So that measurement is done through the weighing of RSI — and with ensembles, having an optimized version of the specific stock’s dataset signaling that a central zero line has been crossed, like a moving average crossing over the signal barrier of a MACD, etc.
+These are still low degree of freedom tools. And it is precisely when that central line is crossed that the autocorrelation is most pronounced. It simply automatically happens.
+The Tools and the Rotation Mechanism
+So your tools are stocks that have subsector bias for many different parts of the economy — and this is also a paper, by the way, of course — much like a traditional financial portfolio will have some bonds and diversified equity. Proven theory: Modern Portfolio Theory, etc. We’re just applying a few light algorithms with low degrees of freedom on top.
+And we have a way to rotate into them — which is a relative ranking system, which is itself a low degree of freedom tool. The subsectors are simply weighed completely against each other. The only thing that would truly ruin this is if you don’t have an asset that inherently should be there in the first place — or when the world explodes because of nuclear bombs, but then you have bigger problems to deal with anyway.
+This is in core accordance with how investing in the S&P 500 only fails if the USA itself implodes. These are inherently dystopic failure scenarios. Because if I have a subsector of all of these things weighed against each other, they are corrective of each other by nature.
+OR Statements: The Auto-Corrective Layer
+Now, to explain the OR statements — this is critical. They are non-restrictive by design. If one of your indicators overfits and makes a wrong decision, the second one can correct it, because it can flash from one to zero very quickly. So there is an auto-corrective, self-downward-adjusting component built into the system, which I’ve tried to explain a lot in the bootcamp.
+This creates two simultaneous mechanisms:
+∙ Layers of correction — where each signal can freely flow and self-correct because of OR logic, meaning they are only ever being weighed against each other, never locked into a restrictive decision chain that a higher degree of freedom component could cause.
+∙ Ample signal generation — where your backtests, if they give a Sharpe ratio of at least 1, confirm the system is producing meaningful signal through all of that noise.
+That’s why the backtest is important — not as an oracle, but as validation that the corrective components are functioning. The result is something that moves more like the flow of a river, automatically routing upward through the queue rather than getting stuck in rigid decision-making processes that could be the byproduct of higher degree of freedom components.
+The only thing being done here is letting low degree of freedom tools do their job. And low degree of freedom components are not highly engineered — they are simply supporting the age-old market theories of economics and finance. If supply and demand changes over industries, we only need this to be measured. Nothing more.
+Optimization: The Necessary But Bounded Variable
+Now, to spice that up a little bit, you optimize. Because yes, every data type is not the same. Nothing is universal. The dataset that you have for Apple is not the one that you have for Microsoft, for example.
+You do optimize them a little bit. But they are cancelled out by each other — you have the OR statements, they are corrective of each other. And we do have to optimize because the data is different, so it’s actually better. But it’s fine — because we’re not tuning a neural network here, we are tuning a moving average, which is largely very slow, and not that adaptive, but it doesnt have to, volatility will spike when the trend ends, again, 100 years of data confirms this, we don’t need to ‘fit’ on this if price already moved like this inherently.
+And this is an important nuance: because nothing is universal, and this is inherent to the nature of the data itself, you do need to optimize to a degree. Otherwise the exits will simply not be there in time. When volatility spikes, you want the specific parameter that has the right length for that specific corded asset. That is precisely why we optimize here.
+No dataset is the same, the gridsearch will simply identify most common length of X that has had the low volatility mostly green bar up, while if Volatility spikes it will simply SPIKE through.
+Let the price dance and let the MA lagg. we dont care, its what has happened for 100 years as history repeated.
+The parameter needs to fit the rhythm of the asset it is watching. A moving average that is too slow on a volatile asset will miss the exit. A moving average that is too fast on a slow asset will generate noise. So you tune — but you tune a blunt instrument, not a scalpel.
+And because of the mechanisms of how the economy moves — when a signal flashes to zero, usually there are volatility spikes like a dump, supported by margin calls etc. — again, 100 years of data. So a lot of scenarios that happened have occurred throughout history. These are already inherent in the tools, already baked into the theory.
+Robustness: The Full House of Cards
+But here is where the corrective components of the multiple decision layers come back in to make sure that optimization never becomes a liability. Even if one of your optimized parameters overfits on its specific asset — even if one indicator is wrong — the multiple layers of low degree of freedom logic will not allow something catastrophic to happen. Much like the OR statements: you have one that’s overfit, one that’s not. They correct each other.
+And this scales across the entire structure. You have one stock, one stock, one stock, one stock, one stock, one stock — each one with its own optimized but simple parameters, each one with its own low degree of freedom decision layer on top. Then you have the relativity of those stocks against each other — the relative ranking. And critically: the relative momentum of a stock compared to the other stocks still has to agree with the discrete measure on top of that stock.
+Both have to align. The relative signal and the individual signal must confirm each other. This means you have a huge, cascading house of cards — each layer corrective of the one below it, each layer built on a different but complementary
+low degree of freedom mechanism.
+This is what robustness actually means here. We are not engineering robustness through complexity. We are engineering it through multiplicity of simple, corrective, low degree of freedom layers — stacked on top of confirmed
+facts that have already played out in the economy: supply and demand shifting across industries when news appears, momentum as a measurable showcase of that shift, the daily interval as the most consistent and institutionally watched timeframe, and long positions as the lowest volatility, longest-lasting, most historically supported side of the market.
+All of it anchored to the oldest market science available. The largest journal. The Journal of Finance. A century of data. Economic principles as old as markets themselves. We are not trying to be clever. We are trying to be correct — and then letting the structure protect us when something, inevitably, is not.​​​​​​​​​​​​​​​​
+
+Finally, something I call the holy grail in trading.
+And no, it's not one perfect strategy. It's not some indicator that prints money.
+The holy grail is actually a concept - and it's the idea that a collection of uncorrelated strategies will always outperform any single strategy on a risk-adjusted basis.
+This isn't just my opinion.
+Billionaire hedge fund managers like the late Jim Simons have both highlighted this as the most important concept in portfolio construction.

@@ -1,0 +1,187 @@
+indicators:
+  triple_ema:
+    parameters:
+      ema1:
+        min: 4
+        max: 48
+        type: integer
+      ema2:
+        min: 50
+        max: 120
+        step: 10
+        type: integer
+      ema3:
+        min: 100
+        max: 300
+        step: 20
+        type: integer
+    constraints:
+      - "ema1 < ema2"
+      - "ema1 < ema3"
+      - "ema2 < ema3"
+
+  kama:
+    parameters:
+      fast_period:
+        min: 2
+        max: 10
+        type: integer
+      slow_period:
+        min: 20
+        max: 100
+        #step: 5
+        type: integer
+      er_period:
+        min: 8
+        max: 14
+        step: 2
+        type: integer
+      use_median:
+        type: boolean
+        values:
+          - true
+          - false
+    constraints:
+      - "fast_period < slow_period"
+
+  donchian:
+    parameters:
+      period:
+        min: 10
+        max: 60
+        step: 5
+        type: integer
+      atr_period:
+        min: 10
+        max: 20
+        step: 5
+        type: integer
+      atr_multiplier:
+        min: 1.0
+        max: 3.0
+        step: 0.5
+        type: float
+
+  supertrend:
+    parameters:
+      period:
+        min: 5
+        max: 50
+        type: integer
+      multiplier:
+        min: 1.5
+        max: 5.0
+        step: 0.5
+        type: float
+      use_median:
+        type: boolean
+        values:
+          - true
+          - false
+
+  macd:
+    parameters:
+      fast_period:
+        min: 6
+        max: 24
+        type: integer
+      slow_period:
+        min: 20
+        max: 52
+        step: 8
+        type: integer
+      signal_period:
+        min: 5
+        max: 15
+        type: integer
+    constraints:
+      - "fast_period < slow_period"
+
+  aroon:
+    parameters:
+      period:
+        min: 10
+        max: 50
+        type: integer
+      up_threshold:
+        min: 50
+        max: 90
+        step: 20
+        type: integer
+      down_threshold:
+        min: 50
+        max: 90
+        step: 20
+        type: integer
+
+  bbands:
+    parameters:
+      window:
+        min: 10
+        max: 120
+        #step: 10
+        type: integer
+      num_std:
+        min: 1.5
+        max: 3.0
+        step: 0.5
+        type: float
+
+  trix:
+    parameters:
+      period:
+        min: 10
+        max: 30
+        step: 5
+        type: integer
+      signal_period:
+        min: 5
+        max: 15
+        step: 2
+        type: integer
+
+  alma:
+    parameters:
+      window:
+        min: 10
+        max: 100
+        #step: 10
+        type: integer
+      sigma:
+        min: 5.0
+        max: 7.0
+        step: 1.0
+        type: float
+
+  rsi_ma:
+    parameters:
+      rsi_period:
+        min: 7
+        max: 21
+        step: 2
+        type: integer
+      ma_period:
+        min: 10
+        max: 50
+        step: 5
+        type: integer
+
+  stc:
+    parameters:
+      fast_period:
+        min: 10
+        max: 30
+        step: 5
+        type: integer
+      slow_period:
+        min: 30
+        max: 120
+        #step: 10
+        type: integer
+      cycle:
+        min: 5
+        max: 20
+        step: 5
+        type: integer
+    constraints:
+      - "fast_period < slow_period"
