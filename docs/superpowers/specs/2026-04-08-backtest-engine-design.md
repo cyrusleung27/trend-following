@@ -104,14 +104,15 @@ Classification:
 For each indicator in `indicators.yaml`:
 
 1. Load data via `data_loader.py` — download ticker, split into train/val using `train_ratio`.
-2. Generate parameter grid — call `indicator.get_parameter_grid(yaml_config)` (already implemented).
-3. Backtest every combo on train set:
-   - `indicator.set_params(params)` then `indicator.generate_signals(train_close)`
+2. **Warmup period:** download data starting `warmup_bars` before `start_date` (where `warmup_bars` = max parameter value in the indicator's grid, e.g., 300 for TEMA's ema3). Compute indicators on the full series including warmup, then slice signals to start at `start_date` so no NaN values leak into train/val.
+3. Generate parameter grid — call `indicator.get_parameter_grid(yaml_config)` (already implemented).
+4. Backtest every combo on train set:
+   - `indicator.set_params(params)` then `indicator.generate_signals(warmup_plus_train_close)` — signals computed on warmup+train, then sliced to train range only
    - Shift signals by 1 bar (lookahead fix)
    - `vbt.Portfolio.from_signals()` with config fees/slippage/cash
    - Compute full metrics via `metrics.py`
-4. Filter — drop combos with trades/year < `min_trades_per_year`.
-5. Save — `output/grid_search/{indicator_name}.parquet`.
+5. Filter — drop combos with trades/year < `min_trades_per_year`.
+6. Save — `output/grid_search/{indicator_name}.parquet`.
 
 **Batching:** for large grids (5000+ combos), process in batches of ~1000. Pre-compute shared intermediate values where possible (e.g., all unique EMA periods at once via `vbt.MA.run` with multiple windows).
 
@@ -123,10 +124,17 @@ Branches based on `degrees_of_freedom` tag.
 
 1. Load grid search results from parquet.
 2. Pick best by IS Sharpe.
-3. Sensitivity curves — vary each parameter +/-15 around best (hold others fixed), evaluate IS and OOS. For each parameter value: (is_sharpe, oos_sharpe, is_return, oos_return, is_maxdd, oos_maxdd).
-4. OOS validation of top 5 by IS Sharpe — run each on val set, compute full metrics, IS vs OOS comparison.
-5. Select winner — best OOS Sharpe among top 5.
-6. Save — `output/sensitivity/{indicator}.parquet` + `output/sensitivity/{indicator}_best.json`.
+3. Sensitivity curves — vary each parameter +/-15 around best (hold others fixed), evaluate IS and OOS. For each parameter value: (is_sharpe, oos_sharpe, is_return, oos_return, is_maxdd, oos_maxdd). Compute `is_sharpe_delta` = (is_sharpe - base_is_sharpe) / |base_is_sharpe| * 100 for each variation.
+4. **Sensitivity classification per parameter** (from TEMA notebook):
+   - Compute `max_delta` = max absolute IS Sharpe delta % across the +/-15 range for that parameter.
+   - **LOW sensitivity:** `max_delta <= 20%` — parameter is robust, small changes don't meaningfully affect Sharpe.
+   - **MEDIUM sensitivity:** `20% < max_delta <= 40%` — parameter matters but isn't fragile.
+   - **HIGH sensitivity:** `max_delta > 40%` — parameter is fragile, strategy is curve-fitted around this value.
+   - Color coding in bar charts: green (delta > 0, < 10%), light green (0-10%), orange (0 to -10%), red (< -10%).
+5. **Sensitivity filter:** if ANY parameter is classified HIGH, flag a warning. The winner selection still proceeds but the report marks this indicator as potentially overfit.
+6. OOS validation of top 5 by IS Sharpe — run each on val set, compute full metrics, IS vs OOS comparison.
+7. Select winner — best OOS Sharpe among top 5.
+8. Save — `output/sensitivity/{indicator}.parquet` + `output/sensitivity/{indicator}_best.json` (includes per-parameter sensitivity classification and max_delta).
 
 ### High DoF path (KAMA, ALMA, etc.):
 
@@ -183,10 +191,10 @@ Expected scale: ~11 singles + ~53 pairs + ~155 triples = ~219 strategies, each n
    - `n_simulations` random start points.
    - Each runs strategy for `duration_days` forward.
    - Track: final value, PnL %, break-even probability.
-4. Save:
+4. **No re-ranking.** The top strategy remains the #1 by IS Sharpe from Stage 3. Stress test results are purely diagnostic — they show the user how each strategy performs across regimes but do not change the selection.
+5. Save:
    - `output/stress_test/regime_results.parquet`
    - `output/stress_test/monte_carlo.parquet`
-   - `output/stress_test/final_ranking.json`
 
 ## Stage 5: HTML Report (`report.py`)
 
@@ -196,27 +204,27 @@ Self-contained HTML with embedded base64 PNG charts from matplotlib. No external
 
 **1. Executive Summary**
 - Ticker, date range, config summary.
-- Best overall strategy: indicator name(s), params, key metrics.
+- Best overall strategy (by IS Sharpe from ensemble ranking): indicator name(s), params, key metrics.
 - Quick comparison: best single vs best pair vs best triple.
 
 **2. Top 10 Strategies Table**
 
-| Strategy / Parameters | IS Sharpe | OOS Sharpe |
-|-|-|-|
-| triple_ema(7,93,152) | 1.82 | 1.14 |
-| ... | ... | ... |
+| Strategy / Parameters | IS Sharpe | OOS Sharpe | Degradation (%) |
+|-|-|-|-|
+| triple_ema(7,93,152) | 1.82 | 1.14 | -37.4% |
+| ... | ... | ... | ... |
 
-Sorted by IS Sharpe.
+Sorted by IS Sharpe. Degradation = (OOS Sharpe - IS Sharpe) / |IS Sharpe| * 100.
 
 **3. Top Strategy Deep Dive**
 
 **3a. IS vs OOS vs Buy & Hold table:**
 
-| Metric | IS (date range) | OOS (date range) | B&H (IS) | B&H (OOS) | Degradation (%) |
+| Metric | IS (date range) | OOS (date range) | B&H (IS) | B&H (OOS) | Strategy Degradation (%) |
 |-|-|-|-|-|-|
-| Sharpe Ratio | | | | | |
-| Sortino Ratio | | | | | |
-| Calmar Ratio | | | | | |
+| Sharpe Ratio | | | | | (computed) |
+| Sortino Ratio | | | | | (computed) |
+| Calmar Ratio | | | | | (computed) |
 | Ann. Return | | | | | |
 | Total Return | | | | | |
 | Max Drawdown | | | | | |
@@ -235,7 +243,7 @@ Sorted by IS Sharpe.
 | Time in Market (%) | | | | | |
 | Health Score | | | | | |
 
-Degradation % = (OOS - IS) / |IS| * 100.
+Strategy Degradation (%) = (OOS - IS) / |IS| * 100. Only computed for Sharpe, Sortino, and Calmar ratios — the three risk-adjusted metrics where IS-to-OOS degradation signals overfitting.
 
 **3b. Top Strategy Charts** (matching TEMA notebook Cells 15-16):
 
