@@ -1,0 +1,25 @@
+ticker: TQQQ
+start_date: "2018-01-01"
+train_ratio: 0.60
+init_cash: 100000
+fees: 0.0005
+slippage: 0.0005
+min_trades_per_year: 2
+
+regimes:
+  dotcom_bubble:
+    start: "1997-01-01"
+    end: "2003-12-31"
+  housing_crisis:
+    start: "2005-01-01"
+    end: "2009-12-31"
+  post_2018:
+    start: "2018-01-01"
+    end: "2023-12-31"
+  oos_recent:
+    start: "2024-01-01"
+    end: "today"
+
+monte_carlo:
+  n_simulations: 1000
+  duration_days: 252

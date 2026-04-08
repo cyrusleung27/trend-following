@@ -1,5 +1,6 @@
 indicators:
   triple_ema:
+    degrees_of_freedom: low
     parameters:
       ema1:
         min: 4
@@ -21,6 +22,7 @@ indicators:
       - "ema2 < ema3"
 
   kama:
+    degrees_of_freedom: high
     parameters:
       fast_period:
         min: 2
@@ -45,6 +47,7 @@ indicators:
       - "fast_period < slow_period"
 
   donchian:
+    degrees_of_freedom: low
     parameters:
       period:
         min: 10
@@ -63,6 +66,7 @@ indicators:
         type: float
 
   supertrend:
+    degrees_of_freedom: high
     parameters:
       period:
         min: 5
@@ -80,6 +84,7 @@ indicators:
           - false
 
   macd:
+    degrees_of_freedom: low
     parameters:
       fast_period:
         min: 6
@@ -98,6 +103,7 @@ indicators:
       - "fast_period < slow_period"
 
   aroon:
+    degrees_of_freedom: high
     parameters:
       period:
         min: 10
@@ -115,6 +121,7 @@ indicators:
         type: integer
 
   bbands:
+    degrees_of_freedom: low
     parameters:
       window:
         min: 10
@@ -128,6 +135,7 @@ indicators:
         type: float
 
   trix:
+    degrees_of_freedom: low
     parameters:
       period:
         min: 10
@@ -141,6 +149,7 @@ indicators:
         type: integer
 
   alma:
+    degrees_of_freedom: high
     parameters:
       window:
         min: 10
@@ -154,6 +163,7 @@ indicators:
         type: float
 
   rsi_ma:
+    degrees_of_freedom: low
     parameters:
       rsi_period:
         min: 7
@@ -167,6 +177,7 @@ indicators:
         type: integer
 
   stc:
+    degrees_of_freedom: low
     parameters:
       fast_period:
         min: 10
