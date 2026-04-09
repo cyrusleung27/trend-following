@@ -1,4 +1,4 @@
-ticker: TQQQ
+ticker: QQQ
 start_date: "2018-01-01"
 train_ratio: 0.60
 init_cash: 100000

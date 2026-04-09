@@ -16,6 +16,7 @@ import vectorbt as vbt
 
 from pipeline.metrics import compute_health_scores, compute_metrics
 
+pd.set_option('future.no_silent_downcasting', True)
 
 # ---------------------------------------------------------------------------
 # Lazy import of indicator registry (handles trading_system path alias)
@@ -137,8 +138,8 @@ def backtest_single_indicator(
                 exits.index = train_close.index
 
                 # Shift by 1 bar to avoid lookahead bias
-                entries = entries.shift(1).infer_objects(copy=False).fillna(False).astype(bool)
-                exits = exits.shift(1).infer_objects(copy=False).fillna(False).astype(bool)
+                entries = entries.shift(1).fillna(False).astype(bool)
+                exits = exits.shift(1).fillna(False).astype(bool)
 
                 # Run backtest
                 pf = vbt.Portfolio.from_signals(
