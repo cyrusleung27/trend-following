@@ -7,7 +7,7 @@ import io
 import json
 import logging
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List
 
 import matplotlib
 matplotlib.use("Agg")
@@ -17,7 +17,7 @@ import pandas as pd
 import vectorbt as vbt
 
 from pipeline.ensemble import combine_signals
-from pipeline.metrics import compute_buy_hold_metrics, compute_metrics
+from pipeline.metrics import compute_buy_hold_metrics
 
 logger = logging.getLogger(__name__)
 
@@ -383,6 +383,7 @@ def generate_report(
                 backtest_config["slippage"],
             )
         except Exception:
+            logger.warning("Could not compute IS/OOS metrics for deep dive", exc_info=True)
             is_metrics = {}
             oos_metrics = {}
 
@@ -417,7 +418,7 @@ def generate_report(
             full_range = f"{data['full_close'].index[0].date()} to {data['full_close'].index[-1].date()}"
             sections.append(_generate_full_period_table(full_metrics, bh_full, full_range))
         except Exception:
-            pass
+            logger.warning("Could not compute full-period comparison", exc_info=True)
 
     # --- Section 5: Per-Indicator Grid Search ---
     if grid_search_results:
